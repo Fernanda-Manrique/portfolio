@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Fernanda Manrique — Portfólio</title>
+    <meta name="description" content="Portfólio de Fernanda Manrique, profissional de suporte técnico e Help Desk N1 em São Paulo, formada em Tecnologia da Informação pela UNIVESP." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f8f7;
+        --surface: #ffffff;
+        --surface-2: #eef3f1;
+        --ink: #16211e;
+        --ink-soft: #43534e;
+        --ink-faint: #6b7a74;
+        --line: #d9e2de;
+        --accent: #0e6b5c;
+        --accent-strong: #0a5546;
+        --accent-soft: #dcefe9;
+        --amber: #9a6a12;
+        --amber-soft: #f6ecd4;
+        --radius: 14px;
+        --max: 1080px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101614;
+          --surface: #182019;
+          --surface-2: #1d2a24;
+          --ink: #e8efec;
+          --ink-soft: #b3c2bb;
+          --ink-faint: #84958d;
+          --line: #2c3a34;
+          --accent: #3ec9a7;
+          --accent-strong: #6fd8bc;
+          --accent-soft: #173b31;
+          --amber: #e0b45c;
+          --amber-soft: #3a2f14;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, a.btn, nav a { min-height: 2rem; }
+      a { color: var(--accent-strong); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Nav ---------- */
+      header.site-nav {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+      .brand .mono-badge {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600;
+        background: var(--accent); color: #fff; border-radius: 6px; padding: 4px 7px; letter-spacing: 0.04em;
+      }
+      @media (prefers-color-scheme: dark) { .brand .mono-badge { color: #0b1512; } }
+      nav.links { display: flex; gap: 4px; flex-wrap: wrap; }
+      nav.links a {
+        color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+        padding: 10px 12px; border-radius: 8px; display: inline-flex; align-items: center;
+      }
+      nav.links a:hover { color: var(--ink); background: var(--surface-2); }
+      nav.links a.active { color: var(--accent-strong); background: var(--accent-soft); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+      .status-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
+        background: var(--accent-soft); color: var(--accent-strong);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+      }
+      .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+      .hero h1 {
+        font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.025em;
+        font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.05; margin: 22px 0 6px;
+      }
+      .hero .role {
+        font-family: "Archivo", sans-serif; font-weight: 600; letter-spacing: -0.01em;
+        font-size: clamp(1.25rem, 3vw, 1.7rem); color: var(--accent-strong); margin: 0 0 20px;
+      }
+      .hero p.lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 640px; margin: 0 0 30px; }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+        padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 1rem;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0b1512; } .btn-primary:hover { color: #0b1512; } }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .hero-facts {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px;
+      }
+      .fact { border-top: 3px solid var(--accent); padding-top: 12px; }
+      .fact .num { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.1; }
+      .fact .lbl { color: var(--ink-faint); font-size: 0.92rem; margin-top: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+      section:last-of-type { border-bottom: none; }
+      .sec-head { margin-bottom: 34px; }
+      .sec-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 8px;
+      }
+      .sec-head h2 { font-family: "Archivo", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0; line-height: 1.15; }
+      .sec-head p { color: var(--ink-soft); max-width: 620px; margin: 10px 0 0; }
+
+      .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+      .about-grid p { margin: 0 0 16px; color: var(--ink-soft); }
+      .about-grid p strong { color: var(--ink); }
+      .side-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .side-card h3 { font-family: "Archivo", sans-serif; font-size: 1rem; margin: 0 0 14px; }
+      .side-card dl { margin: 0; display: grid; gap: 12px; }
+      .side-card dt { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+      .side-card dd { margin: 2px 0 0; font-weight: 500; font-size: 0.98rem; }
+      .side-card .interests { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.95rem; }
+      .side-card .interests p { margin: 0; }
+
+      /* ---------- Skills ---------- */
+      .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .skill-group h3 { font-family: "Archivo", sans-serif; font-size: 1.05rem; margin: 0 0 6px; }
+      .skill-group p { color: var(--ink-faint); font-size: 0.92rem; margin: 0 0 16px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+      .chips li {
+        font-size: 0.9rem; font-weight: 500; background: var(--surface-2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+      }
+      .chips li.core { background: var(--accent-soft); border-color: transparent; color: var(--accent-strong); font-weight: 600; }
+
+      /* ---------- Experience timeline ---------- */
+      .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+      .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+      .timeline li { position: relative; padding: 0 0 36px 40px; }
+      .timeline li:last-child { padding-bottom: 0; }
+      .timeline .node {
+        position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+        background: var(--bg); border: 3px solid var(--accent);
+      }
+      .timeline .period { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-faint); margin: 0 0 2px; }
+      .timeline h3 { font-family: "Archivo", sans-serif; font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; }
+      .timeline .company { font-weight: 600; color: var(--accent-strong); margin: 2px 0 8px; }
+      .timeline p.desc { color: var(--ink-soft); margin: 0; max-width: 640px; }
+
+      /* ---------- Projects ---------- */
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+      .filters button {
+        font-family: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+        padding: 10px 18px; min-height: 44px; border-radius: 999px;
+        background: var(--surface); color: var(--ink-soft); border: 1px solid var(--line);
+      }
+      .filters button:hover { border-color: var(--accent); color: var(--ink); }
+      .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .filters button[aria-pressed="true"] { color: #0b1512; } }
+      .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .project .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .project .pnum { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-faint); }
+      .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+        border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+      }
+      .tag.done { background: var(--accent-soft); color: var(--accent-strong); }
+      .tag.next { background: var(--amber-soft); color: var(--amber); }
+      .tag.plan { background: var(--surface-2); color: var(--ink-faint); }
+      .project h3 { font-family: "Archivo", sans-serif; font-size: 1.25rem; margin: 0; letter-spacing: -0.01em; }
+      .project p { color: var(--ink-soft); margin: 0; flex: 1; }
+      .project .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
+      .project .stack li { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--ink-faint); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+      .project-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .project-links a {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+        padding: 9px 16px; border-radius: 8px; font-size: 0.92rem; font-weight: 600; text-decoration: none;
+      }
+      .project-links a.primary { background: var(--accent); color: #fff; }
+      .project-links a.primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .project-links a.primary { color: #0b1512; } .project-links a.primary:hover { color: #0b1512; } }
+      .project-links a.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+      .project-links a.secondary:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .project[hidden] { display: none; }
+
+      /* ---------- Contact / footer ---------- */
+      .contact-box {
+        background: var(--surface-2); border-radius: var(--radius); padding: 40px;
+        display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center;
+      }
+      .contact-box h2 { font-family: "Archivo", sans-serif; font-size: clamp(1.5rem, 3.5vw, 2rem); letter-spacing: -0.02em; margin: 0 0 10px; }
+      .contact-box p { color: var(--ink-soft); margin: 0; }
+      .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .contact-list li { display: flex; gap: 10px; align-items: baseline; }
+      .contact-list .k { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); min-width: 92px; flex: none; }
+      .contact-list .v { font-weight: 600; }
+      footer { padding: 28px 0 40px; color: var(--ink-faint); font-size: 0.9rem; }
+      footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 760px) {
+        body { font-size: 16px; }
+        .hero { padding: 48px 0 40px; }
+        .hero-facts { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+        .about-grid, .contact-box { grid-template-columns: 1fr; }
+        .skill-groups, .projects { grid-template-columns: 1fr; }
+        section { padding: 48px 0; }
+        .contact-box { padding: 28px 22px; }
+        nav.links a { padding: 10px 8px; font-size: 0.9rem; }
+        .brand span.name { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#inicio"><span class="mono-badge">FM</span><span class="name">Fernanda Manrique</span></a>
+        <nav class="links" aria-label="Seções do portfólio">
+          <a href="#sobre">Sobre</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero" id="inicio">
+        <div class="wrap">
+          <span class="status-pill"><span class="dot" aria-hidden="true"></span>Aberta a oportunidades · São Paulo, SP</span>
+          <h1>Fernanda Manrique</h1>
+          <p class="role">Suporte Técnico · Help Desk N1 · Service Desk</p>
+          <p class="lede">
+            Profissional de suporte ao usuário com experiência em ambiente bancário de alto volume,
+            atuando como primeiro ponto de contato no atendimento: abertura, acompanhamento e
+            encerramento de chamados, diagnóstico de incidentes e controle de SLA.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a class="btn btn-ghost" href="#experiencia">Minha experiência</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact">
+              <div class="num">+5 anos</div>
+              <div class="lbl">de atendimento ao usuário, de 2019 a 2024</div>
+            </div>
+            <div class="fact">
+              <div class="num">Help Desk N1</div>
+              <div class="lbl">primeiro ponto de contato em ambiente bancário</div>
+            </div>
+            <div class="fact">
+              <div class="num">TI · UNIVESP</div>
+              <div class="lbl">graduação em Tecnologia da Informação, 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOBRE -->
+      <section id="sobre">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="sec-tag">Sobre</p>
+            <h2>Atendimento claro, organizado e orientado à resolução</h2>
+          </div>
+          <div class="about-grid">
+            <div class="reveal">
+              <p>
+                Sou graduada em <strong>Tecnologia da Informação pela UNIVESP (2025)</strong> e construí
+                minha trajetória no atendimento ao usuário, com passagem pelo ambiente bancário do
+                <strong>Bradesco</strong>, de alto volume de demandas.
+              </p>
+              <p>
+                Nesse caminho, atuei como <strong>primeiro ponto de contato no modelo Help Desk N1</strong>:
+                recebia o usuário, registrava e classificava o chamado, fazia o diagnóstico inicial e o
+                troubleshooting, acompanhava o atendimento até o encerramento e cuidava do
+                <strong>controle de SLA</strong> para que os prazos fossem cumpridos.
+              </p>
+              <p>
+                Agora busco uma oportunidade como <strong>Analista de Suporte, Help Desk N1 ou Service Desk</strong>
+                em São Paulo, onde eu possa aplicar essa experiência e continuar evoluindo em tecnologia —
+                inclusive construindo projetos próprios em Python, HTML e JavaScript, que você pode
+                acompanhar na seção de projetos deste portfólio.
+              </p>
+            </div>
+            <aside class="side-card reveal" aria-label="Resumo rápido">
+              <h3>Resumo rápido</h3>
+              <dl>
+                <div>
+                  <dt>Formação</dt>
+                  <dd>Tecnologia da Informação — UNIVESP, 2025</dd>
+                </div>
+                <div>
+                  <dt>Foco</dt>
+                  <dd>Help Desk N1 · Service Desk · Analista de Suporte</dd>
+                </div>
+                <div>
+                  <dt>Local</dt>
+                  <dd>São Paulo, SP</dd>
+                </div>
+              </dl>
+              <div class="interests">
+                <p>Fora do trabalho: tecnologia, leitura, música e natação — e tempo com a família, que é o mais importante.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- HABILIDADES -->
+      <section id="habilidades">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="sec-tag">Habilidades</p>
+            <h2>O que eu faço no dia a dia</h2>
+          </div>
+          <div class="skill-groups">
+            <div class="skill-group reveal">
+              <h3>Suporte e atendimento</h3>
+              <p>A base do meu trabalho com o usuário final.</p>
+              <ul class="chips">
+                <li class="core">Suporte N1</li>
+                <li class="core">Troubleshooting</li>
+                <li class="core">Diagnóstico de incidentes</li>
+                <li>Gestão de chamados</li>
+                <li>Controle de SLA</li>
+                <li>Atendimento ao usuário</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Sistemas e redes</h3>
+              <p>Ferramentas e ambientes que fazem parte da rotina.</p>
+              <ul class="chips">
+                <li class="core">Windows 10 / 11</li>
+                <li class="core">Microsoft 365</li>
+                <li>Redes de computadores</li>
+                <li>Segurança da informação — fundamentos</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Desenvolvimento</h3>
+              <p>Tecnologias que uso nos meus projetos pessoais.</p>
+              <ul class="chips">
+                <li class="core">Python</li>
+                <li class="core">HTML</li>
+                <li class="core">JavaScript</li>
+                <li>CSS</li>
+                <li>GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section id="experiencia">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="sec-tag">Experiência</p>
+            <h2>Trajetória profissional</h2>
+          </div>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="node" aria-hidden="true"></span>
+              <p class="period">Nov 2020 — Ago 2024</p>
+              <h3>Assistente de Atendimento</h3>
+              <p class="company">Moraes Pacheco · atendimento ao Bradesco</p>
+              <p class="desc">
+                Primeiro ponto de contato do usuário no modelo Help Desk N1, em ambiente bancário de
+                alto volume. Abertura, acompanhamento e encerramento de chamados, diagnóstico de
+                incidentes, troubleshooting e controle de SLA, com foco em atendimento claro e
+                orientado à resolução de problemas.
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="node" aria-hidden="true"></span>
+              <p class="period">Fev 2019 — Out 2020</p>
+              <h3>Assistente de Atendimento</h3>
+              <p class="company">Ideal Prevent / FAGI</p>
+              <p class="desc">
+                Atendimento e suporte ao usuário como primeiro contato, com registro e acompanhamento
+                de solicitações até a resolução.
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="node" aria-hidden="true"></span>
+              <p class="period">Jan 2013 — Dez 2016</p>
+              <h3>Auxiliar Administrativa</h3>
+              <p class="company">Opção Moto Peças</p>
+              <p class="desc">
+                Rotinas administrativas e atendimento, base da minha experiência com organização,
+                prazos e contato direto com o público.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section id="projetos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="sec-tag">Projetos</p>
+            <h2>Projetos para o GitHub</h2>
+            <p>
+              Projetos que estou construindo para mostrar na prática o que sei fazer. Cada um nasce de
+              algo real da minha rotina de suporte — e vai sendo publicado no GitHub conforme fica pronto.
+            </p>
+          </div>
+
+          <div class="filters reveal" role="group" aria-label="Filtrar projetos por status">
+            <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" data-filter="done" aria-pressed="false">No ar</button>
+            <button type="button" data-filter="next" aria-pressed="false">Próximo</button>
+            <button type="button" data-filter="plan" aria-pressed="false">Planejados</button>
+          </div>
+
+          <div class="projects">
+            <article class="project reveal" data-status="done">
+              <div class="top">
+                <span class="pnum">PROJETO 01</span>
+                <span class="tag done">No ar</span>
+              </div>
+              <h3>Site portfólio pessoal</h3>
+              <p>
+                Este site: meu cartão de visitas profissional, com experiência, habilidades e projetos
+                reunidos em um só lugar para recrutadores e empresas.
+              </p>
+              <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </article>
+
+            <article class="project reveal" data-status="done">
+              <div class="top">
+                <span class="pnum">PROJETO 02</span>
+                <span class="tag done">No ar</span>
+              </div>
+              <h3>Sistema de Chamados — Help Desk N1</h3>
+              <p>
+                Sistema de Help Desk N1 para abertura, acompanhamento e encerramento de chamados,
+                com prioridade, status e controle de SLA automático por prioridade — Crítica em 4h,
+                Alta em 8h, Média em 24h e Baixa em 72h, com alerta quando o prazo vence ou está em
+                risco. O projeto que melhor traduz o meu dia a dia no suporte N1.
+              </p>
+              <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a class="primary" href="https://fernanda-manrique.github.io/sistema-de-chamados/" target="_blank" rel="noopener noreferrer">Ver sistema ↗</a>
+                <a class="secondary" href="https://github.com/Fernanda-Manrique/sistema-de-chamados" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="project reveal" data-status="plan">
+              <div class="top">
+                <span class="pnum">PROJETO 03</span>
+                <span class="tag plan">Planejado</span>
+              </div>
+              <h3>Ferramenta de diagnóstico em Python</h3>
+              <p>
+                Um script que verifica a conexão, testa a rede, reúne informações do computador e gera
+                um relatório de diagnóstico — o primeiro passo de qualquer troubleshooting.
+              </p>
+              <ul class="stack"><li>Python</li></ul>
+            </article>
+
+            <article class="project reveal" data-status="plan">
+              <div class="top">
+                <span class="pnum">PROJETO 04</span>
+                <span class="tag plan">Planejado</span>
+              </div>
+              <h3>Dashboard de SLA</h3>
+              <p>
+                Um painel com chamados abertos e resolvidos, tempo médio de atendimento e alertas dos
+                chamados perto de estourar o prazo, usando os dados do sistema de chamados.
+              </p>
+              <ul class="stack"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato">
+        <div class="wrap">
+          <div class="contact-box reveal">
+            <div>
+              <h2>Vamos conversar?</h2>
+              <p>
+                Estou em busca de uma oportunidade em suporte técnico em São Paulo — Help Desk N1,
+                Service Desk ou Analista de Suporte. Se a minha experiência fizer sentido para a sua
+                equipe, me chame no LinkedIn.
+              </p>
+            </div>
+            <ul class="contact-list">
+              <li><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/fernanda-manrique-1274a9222" target="_blank" rel="noopener noreferrer">Fernanda Manrique</a></li>
+              <li><span class="k">GitHub</span><a class="v" href="https://github.com/Fernanda-Manrique" target="_blank" rel="noopener noreferrer">github.com/Fernanda-Manrique</a></li>
+              <li><span class="k">Local</span><span class="v">São Paulo, SP</span></li>
+              <li><span class="k">Buscando</span><span class="v">Help Desk N1 · Service Desk</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Fernanda Manrique — Suporte Técnico · Help Desk N1</span>
+        <span>São Paulo, SP</span>
+      </div>
+    </footer>
+
+    <script>
+      // Project status filter
+      (function () {
+        var buttons = document.querySelectorAll('.filters button');
+        var cards = document.querySelectorAll('.project');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var f = btn.getAttribute('data-filter');
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            cards.forEach(function (card) {
+              var show = f === 'all' || card.getAttribute('data-status') === f;
+              card.hidden = !show;
+            });
+          });
+        });
+      })();
+
+      // Highlight nav link for the section in view
+      (function () {
+        var links = document.querySelectorAll('nav.links a');
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              var link = map[e.target.id];
+              if (link) link.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        ['sobre', 'habilidades', 'experiencia', 'projetos', 'contato'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>
